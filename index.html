@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE DETOX CAFE | Azabu-Juban Luxury</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #b49a6a;
+            --gold-light: #d4c4a0;
+            --cream: #f7f5f0;
+            --cream-warm: #f0ebe0;
+            --ink: #1a1714;
+            --ink-soft: #3a3630;
+            --muted: #8a857c;
+            --glass: rgba(247, 245, 240, 0.72);
+        }
+
+```
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+    }
+
+    body {
+        font-family: 'Jost', 'Zen Kaku Gothic New', sans-serif;
+        background-color: var(--cream);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+    }
+
+    .font-display {
+        font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-jp {
+        font-family: 'Zen Kaku Gothic New', sans-serif;
+    }
+
+    /* ===== Grain Overlay ===== */
+    body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.025;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* ===== Navigation ===== */
+    .nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 100;
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: transform 0.5s cubic-bezier(0.33, 1, 0.68, 1),
+                    background 0.4s ease;
+    }
+
+    .nav.scrolled {
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        background: var(--glass);
+        border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .nav-logo {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+    }
+
+    .nav-links {
+        display: none;
+        gap: 3rem;
+    }
+
+    @media (min-width: 768px) {
+        .nav-links { display: flex; }
+    }
+
+    .nav-links a {
+        font-size: 0.6rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--ink);
+        font-weight: 400;
+        position: relative;
+        padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--gold);
+        transition: width 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-badge {
+        font-size: 0.55rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: var(--gold);
+        border: 1px solid var(--gold);
+        padding: 0.4rem 0.8rem;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+        position: relative;
+        height: 100vh;
+        min-height: 700px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        overflow: hidden;
+    }
+
+    .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+    }
+
+    .hero-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(15%) brightness(0.95);
+        transform: scale(1.05);
+        animation: heroZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+        0% { transform: scale(1.05); }
+        100% { transform: scale(1.12); }
+    }
+
+    .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to top,
+            var(--cream) 0%,
+            rgba(247,245,240,0.6) 30%,
+            rgba(247,245,240,0.1) 60%,
+            rgba(247,245,240,0.05) 100%
+        );
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        padding: 0 2rem 3.5rem;
+        max-width: 1200px;
+    }
+
+    @media (min-width: 768px) {
+        .hero-content { padding: 0 5rem 5rem; }
+    }
+
+    .hero-eyebrow {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-weight: 300;
+        font-size: 1.2rem;
+        color: var(--ink-soft);
+        margin-bottom: 1rem;
+        opacity: 0;
+        animation: fadeSlideUp 1.2s cubic-bezier(0.33, 1, 0.68, 1) 0.2s forwards;
+    }
+
+    @media (min-width: 768px) {
+        .hero-eyebrow { font-size: 1.5rem; }
+    }
+
+    .hero-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 300;
+        font-size: clamp(3.2rem, 10vw, 9rem);
+        line-height: 0.88;
+        letter-spacing: -0.04em;
+        margin-bottom: 2.5rem;
+        opacity: 0;
+        animation: fadeSlideUp 1.4s cubic-bezier(0.33, 1, 0.68, 1) 0.5s forwards;
+    }
+
+    .hero-title span {
+        display: block;
+        margin-left: 5vw;
+    }
+
+    .hero-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        opacity: 0;
+        animation: fadeSlideUp 1.2s cubic-bezier(0.33, 1, 0.68, 1) 0.9s forwards;
+    }
+
+    @media (min-width: 768px) {
+        .hero-meta {
+            flex-direction: row;
+            align-items: center;
+            gap: 2.5rem;
+        }
+    }
+
+    .hero-desc {
+        font-family: 'Zen Kaku Gothic New', sans-serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        line-height: 2.2;
+        max-width: 280px;
+        color: var(--ink-soft);
+    }
+
+    .hero-divider {
+        display: none;
+        width: 60px;
+        height: 1px;
+        background: var(--gold);
+    }
+
+    @media (min-width: 768px) {
+        .hero-divider { display: block; }
+    }
+
+    .hero-location {
+        font-size: 0.6rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    /* ===== Marquee Strip ===== */
+    .marquee-strip {
+        padding: 1.2rem 0;
+        background: var(--ink);
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .marquee-inner {
+        display: flex;
+        animation: marquee 30s linear infinite;
+    }
+
+    .marquee-inner span {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-size: 0.85rem;
+        letter-spacing: 0.15em;
+        color: var(--gold-light);
+        padding: 0 3rem;
+        flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+    }
+
+    /* ===== Section Reveal ===== */
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 1s cubic-bezier(0.33, 1, 0.68, 1),
+                    transform 1s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* ===== Concept Section ===== */
+    .concept {
+        background: var(--ink);
+        color: var(--cream);
+        padding: 8rem 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+        .concept { padding: 10rem 5rem; }
+    }
+
+    .concept::before {
+        content: '思';
+        position: absolute;
+        top: -5%;
+        right: -5%;
+        font-family: 'Zen Kaku Gothic New', sans-serif;
+        font-size: clamp(15rem, 30vw, 35rem);
+        font-weight: 700;
+        color: rgba(255,255,255,0.015);
+        line-height: 1;
+        pointer-events: none;
+    }
+
+    .concept-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    @media (min-width: 768px) {
+        .concept-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+        }
+    }
+
+    .concept-label {
+        font-size: 0.6rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 2rem;
+        display: block;
+    }
+
+    .concept-heading {
+        font-family: 'Zen Kaku Gothic New', sans-serif;
+        font-weight: 500;
+        font-size: clamp(1.5rem, 3vw, 2.4rem);
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+        letter-spacing: 0.02em;
+    }
+
+    .concept-line {
+        width: 0;
+        height: 1px;
+        background: var(--gold);
+        margin-bottom: 2.5rem;
+        transition: width 1.8s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+
+    .visible .concept-line { width: 80px; }
+
+    .concept-body {
+        font-size: 0.82rem;
+        line-height: 2.2;
+        font-weight: 300;
+        color: rgba(247,245,240,0.55);
+        max-width: 440px;
+    }
+
+    .img-frame {
+        overflow: hidden;
+        position: relative;
+    }
+
+    .img-frame::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgba(180,154,106,0.15);
+        pointer-events: none;
+    }
+
+    .img-frame img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        transition: transform 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .img-frame:hover img {
+        transform: scale(1.06);
+    }
+
+    /* ===== Curation Section ===== */
+    .curation {
+        padding: 8rem 2rem;
+        position: relative;
+    }
+
+    @media (min-width: 768px) {
+        .curation { padding: 10rem 5rem; }
+    }
+
+    .curation-header {
+        text-align: center;
+        margin-bottom: 6rem;
+    }
+
+    .curation-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 300;
+        font-style: italic;
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        margin-bottom: 1rem;
+    }
+
+    .curation-subtitle {
+        font-size: 0.6rem;
+        letter-spacing: 0.5em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .curation-card {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        align-items: start;
+    }
+
+    @media (min-width: 768px) {
+        .curation-card {
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+    }
+
+    .curation-card .img-frame img {
+        aspect-ratio: 1/1;
+    }
+
+    .curation-text {
+        padding-top: 1rem;
+    }
+
+    .curation-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        font-weight: 500;
+        margin-bottom: 1.5rem;
+    }
+
+    .curation-tag::before {
+        content: '';
+        width: 24px;
+        height: 1px;
+        background: var(--gold);
+    }
+
+    .curation-text h4 {
+        font-family: 'Zen Kaku Gothic New', sans-serif;
+        font-weight: 500;
+        font-size: 1.35rem;
+        letter-spacing: 0.02em;
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .curation-text p {
+        font-size: 0.82rem;
+        line-height: 2.2;
+        font-weight: 300;
+        color: var(--ink-soft);
+    }
+
+    /* ===== Date Highlight ===== */
+    .dates-strip {
+        background: var(--cream-warm);
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .dates-strip-inner {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .dates-label {
+        font-size: 0.55rem;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 1.5rem;
+    }
+
+    .dates-row {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .date-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .date-item .month {
+        font-size: 0.55rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .date-item .day {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 3rem;
+        font-weight: 300;
+        line-height: 1;
+        color: var(--ink);
+    }
+
+    .date-item .weekday {
+        font-size: 0.6rem;
+        letter-spacing: 0.15em;
+        color: var(--gold);
+        font-weight: 500;
+    }
+
+    .date-separator {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.5rem;
+        font-weight: 300;
+        color: var(--gold-light);
+    }
+
+    /* ===== Details Section ===== */
+    .details {
+        padding: 8rem 2rem;
+        background: linear-gradient(180deg, var(--cream) 0%, #f0ece3 100%);
+    }
+
+    .details-card {
+        max-width: 560px;
+        margin: 0 auto;
+        background: rgba(255,255,255,0.6);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(180,154,106,0.1);
+        padding: 3.5rem 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+        .details-card { padding: 5rem 4rem; }
+    }
+
+    .details-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.8rem;
+        text-align: center;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 3.5rem;
+        font-weight: 400;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 1.2rem 0;
+        border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .detail-row:last-of-type {
+        border-bottom: none;
+    }
+
+    .detail-label {
+        font-size: 0.6rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        font-weight: 500;
+        color: var(--muted);
+    }
+
+    .detail-value {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.15rem;
+        font-weight: 400;
+        text-align: right;
+    }
+
+    .detail-value small {
+        display: block;
+        margin-top: 0.5rem;
+    }
+
+    .detail-value a {
+        font-family: 'Jost', sans-serif;
+        font-size: 0.55rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        text-decoration: none;
+        border-bottom: 1px solid var(--gold-light);
+        padding-bottom: 2px;
+        transition: border-color 0.3s ease;
+    }
+
+    .detail-value a:hover {
+        border-color: var(--gold);
+    }
+
+    .cta-button {
+        display: block;
+        width: 100%;
+        margin-top: 3.5rem;
+        padding: 1.25rem 2rem;
+        background: var(--ink);
+        color: var(--cream);
+        border: none;
+        font-family: 'Jost', sans-serif;
+        font-size: 0.6rem;
+        letter-spacing: 0.45em;
+        text-transform: uppercase;
+        font-weight: 400;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: background 0.5s ease;
+    }
+
+    .cta-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(180,154,106,0.15), transparent);
+        transition: left 0.7s ease;
+    }
+
+    .cta-button:hover::before {
+        left: 100%;
+    }
+
+    .cta-button:hover {
+        background: var(--ink-soft);
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+        padding: 5rem 2rem;
+        text-align: center;
+        border-top: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .footer-logo {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-copy {
+        font-size: 0.55rem;
+        letter-spacing: 0.35em;
+        color: var(--muted);
+        text-transform: uppercase;
+    }
+
+    /* ===== Keyframes ===== */
+    @keyframes fadeSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ===== Scrollbar ===== */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 2px; }
+
+    /* ===== Selection ===== */
+    ::selection {
+        background: var(--gold-light);
+        color: var(--ink);
+    }
+</style>
+```
+
+</head>
+<body>
+
+```
+<!-- Navigation -->
+<nav class="nav" id="nav">
+    <div class="nav-logo">The Detox</div>
+    <div class="nav-links">
+        <a href="#concept">Concept</a>
+        <a href="#curation">Curation</a>
+        <a href="#details">Contact</a>
+    </div>
+    <div class="nav-badge">Invitation Only</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1541167760496-162955ed8a9f?auto=format&fit=crop&q=80&w=2000" alt="Luxury Cafe Interior">
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+        <p class="hero-eyebrow">Mindfulness & Aesthetic</p>
+        <h1 class="hero-title">
+            Optimal
+            <span>Wellness.</span>
+        </h1>
+        <div class="hero-meta">
+            <p class="hero-desc">
+                麻布十番の静寂に溶け込む、<br>自律した女性のためのデトックス・サンクチュアリ。
+            </p>
+            <div class="hero-divider"></div>
+            <p class="hero-location">Azabu-Juban / Station 1min</p>
+        </div>
+    </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-strip">
+    <div class="marquee-inner">
+        <span>Botanical Detox</span>
+        <span>✦</span>
+        <span>Five-Star Pâtissier</span>
+        <span>✦</span>
+        <span>Cellular Optimization</span>
+        <span>✦</span>
+        <span>Inner Radiance</span>
+        <span>✦</span>
+        <span>Azabu-Juban</span>
+        <span>✦</span>
+        <span>Botanical Detox</span>
+        <span>✦</span>
+        <span>Five-Star Pâtissier</span>
+        <span>✦</span>
+        <span>Cellular Optimization</span>
+        <span>✦</span>
+        <span>Inner Radiance</span>
+        <span>✦</span>
+        <span>Azabu-Juban</span>
+        <span>✦</span>
+    </div>
+</div>
+
+<!-- Concept -->
+<section id="concept" class="concept">
+    <div class="concept-grid">
+        <div class="reveal">
+            <span class="concept-label">The Philosophy</span>
+            <h2 class="concept-heading">
+                「なんとなく」を<br>選ばない。<br>
+                知性と感性を満たす一杯。
+            </h2>
+            <div class="concept-line"></div>
+            <p class="concept-body">
+                元5つ星ホテルのパティシエが追求したのは、単なる味覚の充足ではなく「細胞の最適化」。<br><br>
+                厳選されたボタニカル原料が、あなたの内側から淀みを払い、本来の輝きを引き出します。自律意識の高いあなたにこそ相応しい、都会のオアシスという選択。
+            </p>
+        </div>
+        <div class="img-frame reveal reveal-delay-2">
+            <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&q=80&w=1000" alt="Detox drink detail">
+        </div>
+    </div>
+</section>
+
+<!-- Curation -->
+<section id="curation" class="curation">
+    <div class="curation-header reveal">
+        <h3 class="curation-title">March Curation</h3>
+        <p class="curation-subtitle">Authentic Chai Experience</p>
+    </div>
+    <div class="curation-card">
+        <div class="img-frame reveal">
+            <img src="https://images.unsplash.com/photo-1594631252845-29fc458695d1?auto=format&fit=crop&q=80&w=1000" alt="Premium Chai">
+        </div>
+        <div class="curation-text reveal reveal-delay-1">
+            <div class="curation-tag">Global Tie-up</div>
+            <h4>インドの躍動、<br>パティシエの静寂。</h4>
+            <p>
+                インドでグローバル事業を牽引する起業家との奇跡的な邂逅。現地で直接買い付けた最高級のスパイスと、5つ星の技法がクロスオーバー。<br><br>
+                五感を刺激し、深いリラックスへと誘う「高級チャイ」の限定企画。この出会いが生んだ味を、あなたの舌で確かめてください。
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Dates -->
+<div class="dates-strip reveal">
+    <div class="dates-strip-inner">
+        <p class="dates-label">Limited Dates — March 2026</p>
+        <div class="dates-row">
+            <div class="date-item">
+                <span class="month">Mar</span>
+                <span class="day">1</span>
+                <span class="weekday">Sun</span>
+            </div>
+            <span class="date-separator">&</span>
+            <div class="date-item">
+                <span class="month">Mar</span>
+                <span class="day">15</span>
+                <span class="weekday">Sun</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Details -->
+<section id="details" class="details">
+    <div class="details-card reveal">
+        <h3 class="details-title">Details</h3>
+        <div class="detail-row">
+            <span class="detail-label">Hours</span>
+            <span class="detail-value">11 : 30 — 14 : 00</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Price</span>
+            <span class="detail-value">1 Drink Order</span>
+        </div>
+        <div class="detail-row">
+            <span class="detail-label">Venue</span>
+            <span class="detail-value">
+                麻布十番 隠れ家サロン
+                <small>
+                    <a href="https://maps.app.goo.gl/VMJrNZ3dnQdVuAVT8?g_st=ic" target="_blank" rel="noopener">View on Google Maps →</a>
+                </small>
+            </span>
+        </div>
+        <button class="cta-button" onclick="window.open('https://maps.app.goo.gl/VMJrNZ3dnQdVuAVT8?g_st=ic')">
+            Join the Experience
+        </button>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-logo">The Detox</div>
+    <p class="footer-copy">Intellectual Wellness Project © 2026</p>
+</footer>
+
+<script>
+    // Intersection Observer
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Nav scroll behavior
+    let lastScroll = 0;
+    const nav = document.getElementById('nav');
+
+    window.addEventListener('scroll', () => {
+        const y = window.pageYOffset;
+
+        // Show/hide
+        if (y <= 0) {
+            nav.style.transform = 'translateY(0)';
+        } else if (y > lastScroll && y > 80) {
+            nav.style.transform = 'translateY(-100%)';
+        } else {
+            nav.style.transform = 'translateY(0)';
+        }
+
+        // Glass effect
+        nav.classList.toggle('scrolled', y > 50);
+
+        lastScroll = y;
+    });
+</script>
+```
+
+</body>
+</html>
